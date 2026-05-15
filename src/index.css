@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  
+  --color-fiore-bg: #F9F8F6;
+  --color-fiore-green: #535c3e;
+  --color-fiore-terracotta: #C86B5E;
+  --color-fiore-text: #535c3e;
+  --color-fiore-muted: #535c3e;
+}
+
+@layer base {
+  .font-serif,
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 100 !important;
+  }
+}
+
+@layer components {
+  .hover-underline-animation {
+    @apply relative;
+  }
+  
+  .hover-underline-animation::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-full h-[1px] bg-[#a2ad85] opacity-0 translate-y-1 transition-all duration-600 ease-out;
+  }
+  
+  .hover-underline-animation:hover::after {
+    @apply opacity-100 translate-y-0;
+  }
+
+  /* For links with larger offset */
+  .hover-underline-animation-large {
+    @apply relative;
+  }
+  
+  .hover-underline-animation-large::after {
+    content: '';
+    @apply absolute -bottom-2 left-0 w-full h-[1px] bg-[#a2ad85] opacity-0 translate-y-1 transition-all duration-600 ease-out;
+  }
+  
+  .hover-underline-animation-large:hover::after {
+    @apply opacity-100 translate-y-0;
+  }
+}
+
+body {
+  background-color: var(--color-fiore-bg);
+  color: var(--color-fiore-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
